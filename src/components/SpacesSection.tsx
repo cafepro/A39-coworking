@@ -30,7 +30,7 @@ const SpacesSection = () => {
   }, [selected]);
 
   return (
-    <section id="espacios" className="py-24">
+    <section id="espacios" className="bg-white py-24">
       <div className="container mx-auto px-4">
         <motion.div
           initial={{ opacity: 0, y: 30 }}
@@ -38,11 +38,11 @@ const SpacesSection = () => {
           viewport={{ once: true }}
           className="text-center mb-16"
         >
-          <p className="text-primary font-heading text-sm tracking-widest uppercase mb-3">{t.spaces.sectionLabel}</p>
-          <h2 className="font-heading text-3xl md:text-5xl font-bold mb-4">
+          <p className="text-orange-700 font-heading text-sm tracking-widest uppercase mb-3">{t.spaces.sectionLabel}</p>
+          <h2 className="text-stone-900 font-heading text-3xl md:text-5xl font-bold mb-4">
             {t.spaces.title}
           </h2>
-          <p className="text-muted-foreground max-w-2xl mx-auto text-lg">
+          <p className="text-stone-600 max-w-2xl mx-auto text-lg">
             {t.spaces.subtitle}
           </p>
         </motion.div>
