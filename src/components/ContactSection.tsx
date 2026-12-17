@@ -4,6 +4,8 @@ import { MapPin, Mail, Instagram } from "lucide-react";
 import { toast } from "sonner";
 import { useLanguage } from "@/contexts/LanguageContext";
 
+const fieldClassName = "w-full bg-white border border-stone-500 rounded-lg px-4 py-3 placeholder:text-stone-500 focus:outline-none focus:ring-2 focus:ring-orange-700 transition";
+
 const ContactSection = () => {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
@@ -43,7 +45,7 @@ const ContactSection = () => {
   };
 
   return (
-    <section id="contacto" className="py-24">
+    <section id="contacto" className="bg-white text-stone-900 py-24">
       <div className="container mx-auto px-4">
         <motion.div
           initial={{ opacity: 0, y: 30 }}
@@ -51,9 +53,9 @@ const ContactSection = () => {
           viewport={{ once: true }}
           className="text-center mb-16"
         >
-          <p className="text-primary font-heading text-sm tracking-widest uppercase mb-3">{t.contact.sectionLabel}</p>
+          <p className="text-orange-700 font-heading text-sm tracking-widest uppercase mb-3">{t.contact.sectionLabel}</p>
           <h2 className="font-heading text-3xl md:text-5xl font-bold mb-4">{t.contact.title}</h2>
-          <p className="text-muted-foreground max-w-xl mx-auto text-lg">
+          <p className="text-stone-600 max-w-xl mx-auto text-lg">
             {t.contact.subtitle}
           </p>
         </motion.div>
@@ -68,42 +70,42 @@ const ContactSection = () => {
             className="flex flex-col gap-5"
           >
             <div>
-              <label className="text-sm font-medium text-muted-foreground mb-1 block">{t.contact.nameLbl}</label>
+              <label className="text-sm font-medium text-stone-600 mb-1 block">{t.contact.nameLbl}</label>
               <input
                 type="text"
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 required
-                className="w-full bg-card border border-border rounded-lg px-4 py-3 text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring transition"
+                className={fieldClassName}
                 placeholder={t.contact.namePlaceholder}
               />
             </div>
             <div>
-              <label className="text-sm font-medium text-muted-foreground mb-1 block">{t.contact.emailLbl}</label>
+              <label className="text-sm font-medium text-stone-600 mb-1 block">{t.contact.emailLbl}</label>
               <input
                 type="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 required
-                className="w-full bg-card border border-border rounded-lg px-4 py-3 text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring transition"
+                className={fieldClassName}
                 placeholder={t.contact.emailPlaceholder}
               />
             </div>
             <div>
-              <label className="text-sm font-medium text-muted-foreground mb-1 block">{t.contact.messageLbl}</label>
+              <label className="text-sm font-medium text-stone-600 mb-1 block">{t.contact.messageLbl}</label>
               <textarea
                 value={message}
                 onChange={(e) => setMessage(e.target.value)}
                 required
                 rows={5}
-                className="w-full bg-card border border-border rounded-lg px-4 py-3 text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring transition resize-none"
+                className={`${fieldClassName} resize-none`}
                 placeholder={t.contact.messagePlaceholder}
               />
             </div>
             <button
               type="submit"
               disabled={isLoading}
-              className="bg-primary text-primary-foreground font-heading font-semibold py-3 px-8 rounded-lg hover:brightness-110 transition glow-orange self-start disabled:opacity-60 disabled:cursor-not-allowed"
+              className="bg-orange-700 text-white font-heading font-semibold py-3 px-8 rounded-lg hover:bg-orange-800 transition glow-orange self-start disabled:opacity-60 disabled:cursor-not-allowed"
             >
               {isLoading ? t.contact.submitting : t.contact.submit}
             </button>
@@ -118,25 +120,25 @@ const ContactSection = () => {
           >
             <div className="flex items-start gap-4">
               <div className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center flex-shrink-0">
-                <MapPin className="text-primary" size={20} />
+                <MapPin className="text-orange-700" size={20} />
               </div>
               <div>
                 <h4 className="font-heading font-semibold mb-1">{t.contact.locationLbl}</h4>
-                <p className="text-muted-foreground text-sm">{t.contact.locationValue}</p>
+                <p className="text-stone-600 text-sm">{t.contact.locationValue}</p>
               </div>
             </div>
             <div className="flex items-start gap-4">
               <div className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center flex-shrink-0">
-                <Mail className="text-primary" size={20} />
+                <Mail className="text-orange-700" size={20} />
               </div>
               <div>
                 <h4 className="font-heading font-semibold mb-1">{t.contact.emailContactLbl}</h4>
-                <p className="text-muted-foreground text-sm">almacen39.coworking@gmail.com</p>
+                <p className="text-stone-600 text-sm">almacen39.coworking@gmail.com</p>
               </div>
             </div>
             <div className="flex items-start gap-4">
               <div className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center flex-shrink-0">
-                <Instagram className="text-primary" size={20} />
+                <Instagram className="text-orange-700" size={20} />
               </div>
               <div>
                 <h4 className="font-heading font-semibold mb-1">Instagram</h4>
@@ -144,7 +146,7 @@ const ContactSection = () => {
                   href="https://www.instagram.com/almacen39.coworking"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-muted-foreground text-sm hover:text-primary transition-colors"
+                  className="text-stone-600 text-sm hover:text-orange-700 transition-colors"
                 >
                   @almacen39.coworking
                 </a>
