@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Menu, X, Globe } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
+import logo from "@/assets/almacen-39-light.svg";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { Language } from "@/i18n/translations";
 
@@ -23,9 +24,8 @@ const Navbar = () => {
   return (
     <nav className="bg-background/80 backdrop-blur-lg border-b border-border">
       <div className="container mx-auto flex items-center justify-between h-16 px-4">
-        <a href="#inicio" className="font-heading text-2xl font-bold tracking-tight">
-          <span className="text-gradient">Almacén</span>
-          <span className="text-foreground"> 39</span>
+        <a href="#inicio">
+          <img src={logo} alt="Almacén 39 Coworking" width={144} height={56} />
         </a>
 
         {/* Desktop */}
